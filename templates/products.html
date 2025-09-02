@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Products</title>
+    <link
+      rel="stylesheet"
+      href="../bootstrap-5.3.7-dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <style>
+    </style>
+</head>
+<body>
+    <nav class="navbar bg-warning">
+        <a href="" class="navbar-brand">Swigato</a>
+    </nav>
+    <div style="border: none;" class="card w-50 m-auto mt-3">
+        <button class="btn btn-primary w-25 m-auto" id="btn">Get Data</button>
+    </div>
+    <section>
+        <div id="display" class="row">
+            <!-- <div class="col-3">
+                <div class="card ms-3 mt-4">
+                    <div class="card-header">
+                        <img src="" alt="">
+                    </div>
+                    <div class="card-body">
+                        <h3></h3>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <script>
+
+        let btn = document.getElementById('btn')
+        let display = document.getElementById('display')
+
+        
+        btn.addEventListener('click',fetchRecipe)
+        
+        function fetchRecipe()
+        {
+            let result = ``
+            let xhr = new XMLHttpRequest()
+            xhr.open('GET','https://dummyjson.com/recipes',true)
+            xhr.send()
+            xhr.onload=()=>
+        {
+            recipeData = JSON.parse(xhr.responseText)
+            console.log(recipeData)
+            recipeData.recipes.forEach(ele => {
+
+                result += `
+                <div class="col-3">
+                <div class="card mt-4 text-center">
+                    <div class="card-header">
+                        <img class="img-fluid" src="${ele.image}" alt="">
+                    </div>
+                    <div class="card-body">
+                        <h3>${ele.name}</h3>
+                        <div class="card-footer">
+                            
+                        <div class="cols-6">⭐️ ${ele.rating}</div>
+                        <div class="cols-6">Type : ${ele.mealType}</div>
+                        <span>No of Servings : ${ele.servings}</span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+                `
+            });
+            display.innerHTML = result
+
+            
+        }
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Digital Watch</title>
+    <link
+      rel="stylesheet"
+      href="../bootstrap-5.3.7-dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <style>
+        .container
+        {
+            position: relative;
+            border-radius: 50%;
+            background: linear-gradient(45deg,orange,red,yellow);
+            height: 400px;
+            width: 400px;
+            margin-top: 15px;
+            display: flex;
+            flex-flow: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        #main
+        {
+            text-align: center;
+        }
+        span
+        {
+            background-color: transparent;
+            font-size: 36px;
+        }
+        .watch
+        {
+            position: absolute;
+            /* background-color: purple; */
+            background: linear-gradient(45deg,black,cyan,purple);
+            margin-top: 75px;
+            height: 30%;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="watch">
+        <div class="container">
+            <div id="main">
+                <h1>Digital Watch</h1><br>
+                <span id="hr"></span><span>:</span>
+                <span id="min"></span><span>:</span>
+                <span id="sec"></span>
+            </div>
+        </div>
+    </div>
+    <script>
+        let hour = document.getElementById('hr')
+        let minute = document.getElementById('min')
+        let seconds = document.getElementById('sec')
+        let init = new Date()
+        // let date = init.toLocaleDateString()
+        // let time = init.toLocaleTimeString()
+        hour.innerHTML = init.getHours()
+        minute.innerHTML = init.getMinutes()
+        seconds.innerHTML = init.getSeconds()
+        // console.log(init.getHours())
+        // console.log(init.getMinutes())
+        // console.log(init.getSeconds())
+        setInterval(()=>
+        {
+            let init = new Date()
+            hour.innerHTML = init.getHours()
+            minute.innerHTML = init.getMinutes()
+            seconds.innerHTML = init.getSeconds()
+
+    },1000)
+    </script>
+</body>
+</html>
